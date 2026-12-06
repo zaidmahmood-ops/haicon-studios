@@ -1,0 +1,132 @@
+#nav-links {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  user-select: none;
+  margin-top: 1rem;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.1rem;
+  background-color: #ffffff;
+  color: #0a0a0a;
+  border: 2px solid #0a0a0a;
+  border-radius: 0; /* sharp square edges */
+  font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.16em; /* wider spacing between letters */
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+.nav-button:hover,
+.nav-button:focus-visible {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  box-shadow: 5px 5px 0 #0a0a0a;
+  transform: translate(-1px, -1px);
+  outline: none;
+}
+
+.nav-button:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 2px;
+}
+
+.nav-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #0a0a0a;
+}
+
+.nav-left {
+  display: flex;
+  align-items: flex-start;
+  justify-self: start;
+  gap: 0.4rem;   
+  margin-left: 4rem;          /* Very tight, close spacing for the middle icons */
+}
+
+#title {
+    justify-self: center;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.title-logo {
+  display: block;
+  height: 110px; /* adjust between 32px and 52px to taste */
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.nav-right {
+  display: flex;
+  align-items: flex-start;
+  justify-self: end;
+  gap: 0.4rem;  
+  margin-right: 4rem;           /* Very tight, close spacing for the middle icons */  
+}
+
+#center-button {
+    margin-top: 1rem;
+}
+
+#view-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers items horizontally */
+    width: 100%;
+    min-height: 80vh;
+}
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 80vh; /* upper half of the viewport; adjust to 45vh–55vh if needed */
+  min-height: 340px;
+  margin: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center; /* centers HOT DROPS right on top of the video */
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25); /* subtle contrast layer so HOT DROPS pops */
+  z-index: 1;
+  pointer-events: none;
+}
+
+
