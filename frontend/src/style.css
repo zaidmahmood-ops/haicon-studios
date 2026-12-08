@@ -7,8 +7,6 @@
   margin-top: 1rem;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
-
 .nav-button {
   display: inline-flex;
   align-items: center;
@@ -56,6 +54,43 @@
   box-shadow: 1px 1px 0 #0a0a0a;
 }
 
+#center-buttons {
+  margin-top: 17rem;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-button.center-button1 {
+  padding: 1.365rem 2.31rem;
+  font-size: 1.80rem;
+  color: white;
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+  
+
+}
+
+.nav-button.center-button1:hover {
+  background-color: black;
+  color: #ffffff;
+}
+
+.nav-button.center-button2 {
+  padding: 1.16025rem 1.9635rem;
+  font-size: 1.53rem;
+  color: black;
+  position: relative;
+  z-index: 2;
+  background-color: rgb(252, 145, 5);
+  
+
+}
+
+.nav-button.center-button2:hover {
+  background-color: rgb(255, 42, 4);
+}
+
 .nav-left {
   display: flex;
   align-items: flex-start;
@@ -73,7 +108,7 @@
 
 .title-logo {
   display: block;
-  height: 110px; /* adjust between 32px and 52px to taste */
+  height: 80px; /* adjust between 32px and 52px to taste */
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -85,10 +120,6 @@
   justify-self: end;
   gap: 0.4rem;  
   margin-right: 4rem;           /* Very tight, close spacing for the middle icons */  
-}
-
-#center-button {
-    margin-top: 1rem;
 }
 
 #view-container {
