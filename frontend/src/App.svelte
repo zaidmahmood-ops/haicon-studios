@@ -53,7 +53,6 @@ function readAuthState() {
 </script>
 
 <header id="site-header">
-<p> Video generated with Kling AI - Demo Project <p>
 
   <nav id="nav-links" aria-label="Primary">
     <div class="nav-left">
