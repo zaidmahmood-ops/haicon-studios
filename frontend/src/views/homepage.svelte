@@ -56,5 +56,5 @@
     </button>
   </div>
 
-  <p class="video-credit">Kling AI - Portfolio Project</p>
+  <p class="video-credit">------Kling AI - Portfolio Project</p>
 </section>
