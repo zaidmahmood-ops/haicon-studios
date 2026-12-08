@@ -1,25 +1,34 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 #nav-links {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
+  column-gap: 2rem;
+  row-gap: 0.75rem;
   width: 100%;
   user-select: none;
   margin-top: 1rem;
+  padding: 0 2rem;
 }
 
 .nav-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.65rem 1.1rem;
+  padding: 0.55rem 0.9rem;
   background-color: #ffffff;
   color: #0a0a0a;
   border: 2px solid #0a0a0a;
-  border-radius: 0; /* sharp square edges */
+  border-radius: 0;
   font-family: 'Anton', Impact, 'Arial Black', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 900;
-  letter-spacing: 0.16em; /* wider spacing between letters */
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   line-height: 1;
@@ -62,13 +71,11 @@
 
 .nav-button.center-button1 {
   padding: 1.365rem 2.31rem;
-  font-size: 1.80rem;
+  font-size: 1.8rem;
   color: white;
   position: relative;
   z-index: 2;
   background-color: transparent;
-  
-
 }
 
 .nav-button.center-button1:hover {
@@ -83,8 +90,6 @@
   position: relative;
   z-index: 2;
   background-color: rgb(252, 145, 5);
-  
-
 }
 
 .nav-button.center-button2:hover {
@@ -93,52 +98,57 @@
 
 .nav-left {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: flex-start;
   justify-self: start;
-  gap: 0.4rem;   
-  margin-left: 4rem;          /* Very tight, close spacing for the middle icons */
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 #title {
-    justify-self: center;
-    margin: 0;
-    text-align: center;
-    white-space: nowrap;
+  grid-column: 2;
+  justify-self: center;
+  flex-shrink: 0;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .title-logo {
   display: block;
-  height: 80px; /* adjust between 32px and 52px to taste */
+  height: 76px;
   width: auto;
   max-width: none;
+  flex-shrink: 0;
   object-fit: contain;
 }
 
 .nav-right {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: flex-end;
   justify-self: end;
-  gap: 0.4rem;  
-  margin-right: 4rem;           /* Very tight, close spacing for the middle icons */  
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 #view-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center; /* Centers items horizontally */
-    width: 100%;
-    min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 80vh;
 }
 
 .hero-section {
   position: relative;
   width: 100%;
-  height: 80vh; /* upper half of the viewport; adjust to 45vh–55vh if needed */
+  height: 80vh;
   min-height: 340px;
   margin: 0;
   overflow: hidden;
   display: grid;
-  place-items: center; /* centers HOT DROPS right on top of the video */
+  place-items: center;
 }
 
 .hero-video {
@@ -155,9 +165,141 @@
 .hero-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.25); /* subtle contrast layer so HOT DROPS pops */
+  background: rgba(0, 0, 0, 0.25);
   z-index: 1;
   pointer-events: none;
 }
 
+/* Smaller laptops (11"–13" screens) */
+@media (max-width: 1360px) {
+  #nav-links {
+    column-gap: 1.25rem;
+    padding: 0 1.25rem;
+  }
 
+  .nav-left,
+  .nav-right {
+    gap: 0.35rem;
+  }
+
+  #nav-links .nav-button {
+    padding: 0.45rem 0.68rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.07em;
+  }
+
+  .title-logo {
+    height: 60px;
+  }
+
+  #center-buttons {
+    margin-top: 11rem;
+    gap: 1.5rem;
+  }
+
+  .nav-button.center-button1 {
+    padding: 1.05rem 1.8rem;
+    font-size: 1.4rem;
+  }
+
+  .nav-button.center-button2 {
+    padding: 0.9rem 1.55rem;
+    font-size: 1.2rem;
+  }
+}
+
+/* Tablet / iPad landscape & compact widths (821px to 1060px): 1 row with smaller buttons */
+@media (min-width: 821px) and (max-width: 1060px) {
+  #nav-links {
+    column-gap: 0.65rem;
+    padding: 0 0.75rem;
+  }
+
+  .title-logo {
+    height: 46px;
+  }
+
+  .nav-left,
+  .nav-right {
+    gap: 0.2rem;
+  }
+
+  #nav-links .nav-button {
+    padding: 0.32rem 0.42rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.02em;
+    border-width: 1.5px;
+    box-shadow: 2px 2px 0 #0a0a0a;
+  }
+
+  .hero-section {
+    height: 65vh;
+  }
+
+  #center-buttons {
+    margin-top: 7rem;
+    gap: 1rem;
+  }
+
+  .nav-button.center-button1 {
+    padding: 0.85rem 1.4rem;
+    font-size: 1.15rem;
+  }
+
+  .nav-button.center-button2 {
+    padding: 0.75rem 1.2rem;
+    font-size: 1rem;
+  }
+}
+
+/* iPad portrait & phones (820px and below): centered logo on top, compact buttons below */
+@media (max-width: 820px) {
+  #nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  #title {
+    order: -1;
+  }
+
+  .title-logo {
+    height: 42px;
+  }
+
+  .nav-left,
+  .nav-right {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  #nav-links .nav-button {
+    padding: 0.36rem 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    box-shadow: 2px 2px 0 #0a0a0a;
+  }
+
+  .hero-section {
+    height: 55vh;
+    min-height: 300px;
+  }
+
+  #center-buttons {
+    margin-top: 4rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .nav-button.center-button1,
+  .nav-button.center-button2 {
+    padding: 0.75rem 1.15rem;
+    font-size: 0.95rem;
+  }
+}
