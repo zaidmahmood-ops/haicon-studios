@@ -1,15 +1,16 @@
 <script> 
 import haiconTitleSvg from './assets/haicon_studios_outlined.svg';
-import HomepageView from './views/homepage.svelte';
-/*
-import ShopView from './views/shop.svelte';
-import OurCollectionView from './views/our-collection.svelte';
-import SpecialOffersView from './views/special-offers.svelte';
-import LoginView from './views/login.svelte';
-import AccountView from './views/account.svelte';
-import CartView from './views/cart.svelte';
-import ContactView from './views/contact.svelte';
-*/
+import NavBar from './lib/components/NavBar.svelte';
+import NavButton from './lib/components/NavButton.svelte';
+import HomepageView from './routes/homepage.svelte';
+import ShopView from './routes/shop.svelte';
+import OurCollectionView from './routes/our-collection.svelte';
+import SpecialOffersView from './routes/special-offers.svelte';
+import LoginView from './routes/login.svelte';
+import AccountView from './routes/account.svelte';
+import CartView from './routes/cart.svelte';
+import ContactView from './routes/contact.svelte';
+
 
 function readAuthState() {
     const token = localStorage.getItem('auth_token');
@@ -52,66 +53,28 @@ function readAuthState() {
   }
 </script>
 
-<header id="site-header">
-
-  <nav id="nav-links" aria-label="Primary">
-    <div class="nav-left">
-      <button type="button" class="nav-button" aria-label="Home" onclick={() => navigateTo('home')}>
-        Home
-      </button>
-      <button type="button" class="nav-button" aria-label="Shop" onclick={() => navigateTo('shop')}>
-        Shop
-      </button>
-      <button type="button" class="nav-button" aria-label="Our Collection" onclick={() => navigateTo('collection')}>
-        Our Collection
-      </button>
-      <button type="button" class="nav-button" aria-label="Special Offers" onclick={() => navigateTo('offers')}>
-        Special Offers
-      </button>
-    </div>
-
-    <h1 id="title">
-      <img
-        src={haiconTitleSvg}
-        alt="Haicon Studios"
-        class="title-logo"
-      />
-    </h1>
-
-    <div class="nav-right">
-      <button type="button" class="nav-button" aria-label="Login" onclick={() => navigateTo('login')}>
-        Login
-      </button>
-
-      <button type="button" class="nav-button" aria-label="Account" onclick={() => navigateTo('account')}>
-        Account
-      </button>
-      <button type="button" class="nav-button" aria-label="Cart" onclick={() => navigateTo('cart')}>
-        Cart
-      </button>
-      <button type="button" class="nav-button" aria-label="Contact" onclick={() => navigateTo('contact')}>
-        Contact
-      </button>
-    </div>
-  </nav>
-</header>
+<NavBar {navigateTo} {haiconTitleSvg}/>
 
 <section id="view-container" class="view" data-route={currentRoute === 'homepage'}>
   {#if currentRoute === 'homepage'}
-    <HomepageView />
+    <HomepageView {navigateTo}/>
   {:else if currentRoute === 'shop'}
-    <ShopView />
+    <ShopView {navigateTo}/>
   {:else if currentRoute === 'collection'}
-    <OurCollectionView />
-  {:else if currentRoute === 'offers'}
-    <SpecialOffersView />
+    <OurCollectionView {navigateTo}/>
+  {:else if currentRoute === 'special-offers'}
+    <SpecialOffersView {navigateTo} />
   {:else if currentRoute === 'login'}
-    <LoginView initialMode="login" onAuthSuccess={handleAuthSuccess} />
+    <LoginView {navigateTo} />
   {:else if currentRoute === 'account'}
-    <AccountView {username} {role} onLogout={handleLogout} />
+    <AccountView {navigateTo}/>
   {:else if currentRoute === 'cart'}
-    <CartView />
+    <CartView {navigateTo}/>
   {:else if currentRoute === 'contact'}
-    <ContactView />
+    <ContactView {navigateTo} />
   {/if}
 </section>
+
+<style>
+
+</style>
