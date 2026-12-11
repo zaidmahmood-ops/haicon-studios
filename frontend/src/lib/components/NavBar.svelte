@@ -12,14 +12,8 @@ import NavButton from './NavButton.svelte';
 
   <nav id="nav-links" aria-label="Primary">
     <div class="nav-left">
-      <NavButton ariaLabel="Home" onclick={() => navigateTo('homepage')}>
-        Home
-      </NavButton>
-      <NavButton ariaLabel="Shop" onclick={() => navigateTo('shop')}>
-        Shop
-      </NavButton>
       <NavButton ariaLabel="Our Collection" onclick={() => navigateTo('collection')}>
-        Our Collection
+        Collections
       </NavButton>
       <NavButton variant="special-offers" ariaLabel="Special Offers" onclick={() => navigateTo('offers')}>
         Special Offers
@@ -27,25 +21,28 @@ import NavButton from './NavButton.svelte';
     </div>
 
     <h1 id="title">
+    <button class="title-button" aria-label="Haicon Studios" onclick={() => navigateTo('homepage')}>
       <img
         src={haiconTitleSvg}
         alt="Haicon Studios"
         class="title-logo"
       />
+      </button>
     </h1>
 
     <div class="nav-right">
-      <NavButton ariaLabel="Login" onclick={() => navigateTo('login')}>
-        Login
+      <NavButton variant="icons" ariaLabel="Account" onclick={() => navigateTo('account')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" aria-hidden="true">
+          <rect x="8.5" y="3.5" width="7" height="7" />
+          <path d="M4.5 20.5V16.5L7.5 13.5H16.5L19.5 16.5V20.5" />
+        </svg>
       </NavButton>
-      <NavButton ariaLabel="Account" onclick={() => navigateTo('account')}>
-        Account
-      </NavButton>
-      <NavButton ariaLabel="Cart" onclick={() => navigateTo('cart')}>
-        Cart
-      </NavButton>
-      <NavButton ariaLabel="Contact" onclick={() => navigateTo('contact')}>
-        Contact
+      <NavButton variant="icons" ariaLabel="Cart" onclick={() => navigateTo('cart')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" aria-hidden="true">
+          <path d="M2 4H5L7.5 16H19.5L22 7H6" />
+          <rect x="7.5" y="18.5" width="2.5" height="2.5" fill="#000000" stroke="none" />
+          <rect x="17" y="18.5" width="2.5" height="2.5" fill="#000000" stroke="none" />
+        </svg>
       </NavButton>
     </div>
   </nav>
@@ -55,6 +52,11 @@ import NavButton from './NavButton.svelte';
 
 
 <style>
+
+.title-button {
+  background: none;
+  border: none;
+}
 
 #nav-links {
   display: grid;

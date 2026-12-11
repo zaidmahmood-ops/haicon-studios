@@ -27,10 +27,10 @@ let {
   padding: 0.55rem 0.9rem;
   background-color: #ffffff;
   color: #0a0a0a;
-  border: 2px solid #0a0a0a;
+  border: none;
   border-radius: 0;
   font-family: 'Anton', Impact, 'Arial Black', sans-serif;
-  font-size: 0.85rem;
+  font-size: 1.04rem;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -38,14 +38,7 @@ let {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 3px 3px 0 #0a0a0a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    box-shadow 0.16s ease,
-    transform 0.16s ease;
+ 
 }
 
 .nav-button:hover,
@@ -94,6 +87,9 @@ let {
   background-color: rgb(255, 42, 4);
 }
 
+.nav-button.icons {
+  font-size: em;
+}
 /* .nav-button.special-offers {
   background-color: rgb(201, 5, 5);
   color: white;
