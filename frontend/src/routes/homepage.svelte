@@ -2,41 +2,11 @@
   import NavButton from '../lib/components/NavButton.svelte';
   import heroVideo from '../assets/haicon-hero.mp4';
 
-
-  let { navigateTo  = () => {} } = $props();
-  let videoEl;
-
-  $effect(() => {
-    if (!videoEl) return;
-
-    const handleEnded = () => {
-      videoEl.currentTime = 0;
-      videoEl.pause();
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          videoEl.play().catch(() => {});
-        } else {
-          videoEl.pause();
-          videoEl.currentTime = 0;
-        }
-      },
-      { threshold: 0.4 }
-    );
-
-    videoEl.addEventListener('ended', handleEnded);
-    observer.observe(videoEl);
-
-    return () => {
-      videoEl.removeEventListener('ended', handleEnded);
-      observer.disconnect();
-    };
-  });
+  let { navigateTo = () => {} } = $props();
+  let isEnded = $state(false);
 </script>
 
-<section class="hero-section">
+<section class="hero-section" class:is-ended={isEnded}>
   <video
     bind:this={videoEl}
     class="hero-video"
@@ -63,62 +33,63 @@
 </section>
 
 <style>
+  #center-buttons {
+    margin-top: 21rem;
+    display: flex;
+    gap: 2rem;
+    z-index: 2;
+  }
 
-#center-buttons {
-  margin-top: 21rem;
-  display: flex;
-  gap: 2rem;
-}
+  .hero-section {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    min-height: 340px;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+    background-color: #000000;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
 
-.hero-section {
-  position: relative;
-  width: 105%;
-  height: 80vh;
-  min-height: 340px;
-  margin: 0;
-  padding-left: 0;
-  padding-right: 0;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    object-fit: cover;
+    object-position: center 10%;
+    z-index: 0;
+    pointer-events: none;  
+    filter: hue-rotate(-8deg) saturate(1.2) brightness(1.05);
+  }
 
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  object-fit: cover;
-  object-position: center 25%;
-  z-index: 0;
-  pointer-events: none;
-}
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 1;
+    pointer-events: none;
+  }
 
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  background: rgba(0, 0, 0, 0.25);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.video-credit {
-  position: absolute;
-  bottom: 0.75rem;
-  left: 1rem;
-  margin: 0;
-  z-index: 2;
-  pointer-events: none;
-  font-family: 'Anton', Impact, 'Arial Black', sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.22);
-  user-select: none;
-}
-
+  .video-credit {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 1rem;
+    margin: 0;
+    z-index: 2;
+    pointer-events: none;
+    font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.22);
+    user-select: none;
+  }
 </style>

@@ -21,16 +21,17 @@ let {
 <style>
 
 .nav-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.55rem 0.9rem;
   background-color: #ffffff;
   color: #0a0a0a;
-  border: 2px solid #0a0a0a;
+  border: none;
   border-radius: 0;
   font-family: 'Anton', Impact, 'Arial Black', sans-serif;
-  font-size: 0.85rem;
+  font-size: 1.04rem;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -38,23 +39,25 @@ let {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 3px 3px 0 #0a0a0a;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    box-shadow 0.16s ease,
-    transform 0.16s ease;
 }
 
-.nav-button:hover,
-.nav-button:focus-visible {
+.nav-button::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.22rem;
+  height: 2px;
   background-color: #0a0a0a;
-  color: #ffffff;
-  box-shadow: 5px 5px 0 #0a0a0a;
-  transform: translate(-1px, -1px);
-  outline: none;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+.nav-button:hover::after,
+.nav-button:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .nav-button:focus-visible {
@@ -63,8 +66,7 @@ let {
 }
 
 .nav-button:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #0a0a0a;
+  opacity: 0.7;
 }
 
 .nav-button.center-button1 {
@@ -74,6 +76,9 @@ let {
   position: relative;
   z-index: 2;
   background-color: transparent;
+  outline: 2px solid black;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #0a0a0a;
 }
 
 .nav-button.center-button1:hover {
@@ -88,12 +93,25 @@ let {
   position: relative;
   z-index: 2;
   background-color: rgb(252, 145, 5);
+  outline: 2px solid black;
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #0a0a0a;
 }
 
 .nav-button.center-button2:hover {
   background-color: rgb(255, 42, 4);
 }
 
+/* Disable underline on hero/center buttons */
+.nav-button.center-button1::after,
+.nav-button.center-button2::after {
+  content: none;
+  display: none;
+}
+
+.nav-button.icons {
+  font-size: em;
+}
 /* .nav-button.special-offers {
   background-color: rgb(201, 5, 5);
   color: white;
