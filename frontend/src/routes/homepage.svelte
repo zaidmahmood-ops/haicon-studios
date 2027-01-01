@@ -1,7 +1,7 @@
 <script>
   import NavButton from '../lib/components/NavButton.svelte';
   import heroVideo from '../assets/haicon-hero.mp4';
-
+  import HaiconEditorial from '../lib/components/HaiconEditorial.svelte';
   let { navigateTo = () => {} } = $props();
   let isEnded = $state(false);
 </script>
@@ -16,6 +16,7 @@
     playsinline
     aria-hidden="true"
   ></video>
+  
 
   <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -31,6 +32,8 @@
 
   <p class="video-credit">------Kling AI - Portfolio Project</p>
 </section>
+
+<HaiconEditorial {navigateTo} />
 
 <style>
   #center-buttons {
