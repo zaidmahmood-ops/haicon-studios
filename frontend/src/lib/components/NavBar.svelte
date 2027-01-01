@@ -15,7 +15,7 @@ import NavButton from './NavButton.svelte';
       <NavButton ariaLabel="Our Collection" onclick={() => navigateTo('collection')}>
         Collections
       </NavButton>
-      <NavButton variant="special-offers" ariaLabel="Special Offers" onclick={() => navigateTo('offers')}>
+      <NavButton variant="special-offers" ariaLabel="Special Offers" onclick={() => navigateTo('special-offers.svelte')}>
         Special Offers
       </NavButton>
     </div>
